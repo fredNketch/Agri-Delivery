@@ -1,0 +1,379 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Agri-Delivery Backend - Serverless API
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.11
+    MemorySize: 256
+    Environment:
+      Variables:
+        USERS_TABLE_NAME: !Ref UsersTable
+        DELIVERIES_TABLE_NAME: !Ref DeliveriesTable
+        JWT_SECRET: !Ref JWTSecret
+
+Resources:
+  # DynamoDB Tables
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: agri-delivery-users
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: email
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: EmailIndex
+          KeySchema:
+            - AttributeName: email
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  DeliveriesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: agri-delivery-deliveries
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: client_id
+          AttributeType: S
+        - AttributeName: driver_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: ClientIdIndex
+          KeySchema:
+            - AttributeName: client_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: DriverIdIndex
+          KeySchema:
+            - AttributeName: driver_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  # API Gateway
+  AgriDeliveryApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowOrigin: "'*'"
+      DefinitionBody:
+        openapi: '3.0.1'
+        info:
+          title: Agri-Delivery API
+          version: '1.0'
+        paths:
+          /auth/login:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${AuthLoginFunction.Arn}/invocations
+          /auth/register:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${AuthRegisterFunction.Arn}/invocations
+          /deliveries/client:
+            get:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesGetClientFunction.Arn}/invocations
+          /deliveries/driver:
+            get:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesGetDriverFunction.Arn}/invocations
+          /deliveries/{id}:
+            get:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesGetByIdFunction.Arn}/invocations
+          /deliveries/start:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesStartFunction.Arn}/invocations
+          /deliveries/update:
+            put:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesUpdateStatusFunction.Arn}/invocations
+          /deliveries/confirm:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesConfirmFunction.Arn}/invocations
+          /deliveries/rate:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesRateFunction.Arn}/invocations
+          /deliveries/create:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${DeliveriesCreateFunction.Arn}/invocations
+          /storage/upload:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws_proxy
+                httpMethod: POST
+                uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${StorageUploadImageFunction.Arn}/invocations
+
+  # Lambda Functions - Auth
+  AuthLoginFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/auth/login
+      Handler: login.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /auth/login
+            Method: post
+
+  AuthRegisterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/auth/register
+      Handler: register.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref UsersTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /auth/register
+            Method: post
+
+  # Lambda Functions - Deliveries
+  DeliveriesGetClientFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/get_client
+      Handler: get_client.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/client
+            Method: get
+
+  DeliveriesGetDriverFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/get_driver
+      Handler: get_driver.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/driver
+            Method: get
+
+  DeliveriesGetByIdFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/get_by_id
+      Handler: get_by_id.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/{id}
+            Method: get
+
+  DeliveriesStartFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/start
+      Handler: start.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/start
+            Method: post
+
+  DeliveriesUpdateStatusFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/update_status
+      Handler: update_status.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestAPIId: !Ref AgriDeliveryApi
+            Path: /deliveries/update
+            Method: put
+
+  DeliveriesConfirmFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/confirm
+      Handler: confirm.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/confirm
+            Method: post
+
+  DeliveriesRateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/rate
+      Handler: rate.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/rate
+            Method: post
+
+  DeliveriesCreateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/deliveries/create
+      Handler: create.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /deliveries/create
+            Method: post
+
+  # S3 Bucket pour les images de preuve
+  ProofImagesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub agri-delivery-proof-images-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, PUT, POST]
+            AllowedOrigins: ['*']
+            MaxAge: 3000
+
+  StorageUploadImageFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/storage/upload_image
+      Handler: upload_image.lambda_handler
+      Environment:
+        Variables:
+          PROOF_IMAGES_BUCKET: !Ref ProofImagesBucket
+      Policies:
+        - S3WritePolicy:
+            BucketName: !Ref ProofImagesBucket
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgriDeliveryApi
+            Path: /storage/upload
+            Method: post
+
+  # Parameter pour JWT Secret (utiliser une valeur par défaut pour le développement)
+  JWTSecret:
+    Type: String
+    Default: change-this-secret-in-production
+    Description: JWT Secret Key
+    NoEcho: true
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub https://${AgriDeliveryApi}.execute-api.${AWS::Region}.amazonaws.com/prod/
+  UsersTableName:
+    Description: Users DynamoDB Table Name
+    Value: !Ref UsersTable
+  DeliveriesTableName:
+    Description: Deliveries DynamoDB Table Name
+    Value: !Ref DeliveriesTable
+

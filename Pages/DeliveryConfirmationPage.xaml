@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agri_Delivery.PageModels"
+             x:Class="Agri_Delivery.Pages.DeliveryConfirmationPage"
+             x:DataType="vm:DeliveryConfirmationViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F7FA">
+    
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Border Grid.Row="0" BackgroundColor="Transparent">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#5C913B" Offset="0.0" />
+                    <GradientStop Color="#7AB858" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+            
+            <Grid Padding="20,48,20,20" ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Button Grid.Column="0"
+                        Text="←"
+                        FontSize="24"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Clicked="OnBackClicked"/>
+                
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label Text="Confirmation de Livraison" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Preuve de livraison" FontSize="14" TextColor="#E6FFF5" Opacity="0.9"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <!-- Photo Capture Card with Glass -->
+                <Border BackgroundColor="#F2FFFFFF"
+                        StrokeShape="RoundRectangle 24"
+                        Stroke="#66FFFFFF"
+                        StrokeThickness="1.5"
+                        Padding="24">
+                    <Border.Shadow>
+                        <Shadow Brush="#25000000" Offset="0,8" Radius="24" Opacity="0.2"/>
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="📸 Photo de Preuve" FontSize="19" FontAttributes="Bold" TextColor="#2D3748"/>
+                        
+                        <!-- Photo Area -->
+                        <Border BackgroundColor="#F0F4F8" 
+                                StrokeShape="RoundRectangle 16" 
+                                HeightRequest="280"
+                                StrokeThickness="2"
+                                Stroke="#CBD5E0">
+                            <Grid>
+                                <!-- Placeholder -->
+                                <VerticalStackLayout Spacing="14" 
+                                                    VerticalOptions="Center" 
+                                                    HorizontalOptions="Center"
+                                                    IsVisible="{Binding ShowPlaceholder}">
+                                    <Label Text="📷" FontSize="56" HorizontalOptions="Center" Opacity="0.4"/>
+                                    <Label Text="Tapez pour prendre une photo" 
+                                           FontSize="15" 
+                                           TextColor="#718096" 
+                                           HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                                
+                                <!-- Captured Image -->
+                                <Image Source="{Binding ProofImageSource}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding HasProofImage}"/>
+                            </Grid>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TakePhotoCommand}"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                        
+                        <Button Text="📷 Prendre une photo"
+                                Command="{Binding TakePhotoCommand}"
+                                BackgroundColor="#F0F4F8"
+                                TextColor="#2D3748"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                HeightRequest="52"
+                                BorderColor="#CBD5E0"
+                                BorderWidth="1.5"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Delivery Details Card -->
+                <Border BackgroundColor="#F2FFFFFF"
+                        StrokeShape="RoundRectangle 24"
+                        Stroke="#66FFFFFF"
+                        StrokeThickness="1.5"
+                        Padding="24">
+                    <Border.Shadow>
+                        <Shadow Brush="#25000000" Offset="0,8" Radius="24" Opacity="0.2"/>
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="📦 Détails de la Livraison" FontSize="19" FontAttributes="Bold" TextColor="#2D3748"/>
+                        
+                        <VerticalStackLayout Spacing="12">
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="👤" FontSize="16"/>
+                                <Label Text="{Binding Delivery.ClientName}" FontSize="15" TextColor="#4A5568"/>
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="📍" FontSize="16"/>
+                                <Label Text="{Binding Delivery.DeliveryAddress}" FontSize="15" TextColor="#4A5568" LineBreakMode="WordWrap"/>
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="📞" FontSize="16"/>
+                                <Label Text="{Binding Delivery.ClientPhone}" FontSize="15" TextColor="#4A5568"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Confirm Button -->
+                <Button Text="✓ Confirmer la Livraison"
+                        Command="{Binding ConfirmDeliveryCommand}"
+                        TextColor="White"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        CornerRadius="14"
+                        HeightRequest="58"
+                        Margin="0,8,0,20">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#5C913B" Offset="0.0" />
+                            <GradientStop Color="#7AB858" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Button.Shadow>
+                        <Shadow Brush="#405C913B" Offset="0,6" Radius="16" Opacity="0.4"/>
+                    </Button.Shadow>
+                </Button>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

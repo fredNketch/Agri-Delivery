@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agri_Delivery.PageModels"
+             x:Class="Agri_Delivery.Pages.RatingPage"
+             x:DataType="vm:RatingViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F7FA">
+    
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Border Grid.Row="0" BackgroundColor="Transparent">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF8C42" Offset="0.0" />
+                    <GradientStop Color="#FFA666" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+            
+            <Grid Padding="24,48,24,24">
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label Text="⭐ Évaluation" FontSize="26" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="Comment s'est passée la livraison ?" FontSize="15" TextColor="#FFF3E6" Opacity="0.95" HorizontalOptions="Center" Margin="0,4,0,0"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="24">
+                <!-- Rating Card -->
+                <Border BackgroundColor="#F2FFFFFF"
+                        StrokeShape="RoundRectangle 28"
+                        Stroke="#66FFFFFF"
+                        StrokeThickness="1.5"
+                        Padding="28">
+                    <Border.Shadow>
+                        <Shadow Brush="#25000000" Offset="0,10" Radius="28" Opacity="0.22"/>
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="24">
+                        <!-- Driver Info -->
+                        <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                            <Border BackgroundColor="#FFF3E6" 
+                                    StrokeShape="RoundRectangle 20" 
+                                    Padding="20"
+                                    WidthRequest="80"
+                                    HeightRequest="80"
+                                    HorizontalOptions="Center">
+                                <Label Text="🚚" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            
+                            <Label Text="{Binding DriverName}" FontSize="20" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        
+                        <BoxView HeightRequest="1" BackgroundColor="#E2E8F0"/>
+                        
+                        <!-- Star Rating -->
+                        <VerticalStackLayout Spacing="16">
+                            <Label Text="Notez votre expérience" FontSize="17" FontAttributes="Bold" TextColor="#4A5568" HorizontalOptions="Center"/>
+                            
+                            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                                <Label x:Name="Star1" Text="⭐" FontSize="48" Opacity="0.3">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar1Tapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star2" Text="⭐" FontSize="48" Opacity="0.3">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar2Tapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star3" Text="⭐" FontSize="48" Opacity="0.3">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar3Tapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star4" Text="⭐" FontSize="48" Opacity="0.3">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar4Tapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star5" Text="⭐" FontSize="48" Opacity="0.3">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar5Tapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        
+                        <!-- Comment Section -->
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Commentaire (optionnel)" FontSize="15" FontAttributes="Bold" TextColor="#4A5568"/>
+                            
+                            <Border BackgroundColor="#F0F4F8" 
+                                    StrokeShape="RoundRectangle 16"
+                                    Stroke="#CBD5E0"
+                                    StrokeThickness="1.5"
+                                    Padding="16">
+                                <Editor Placeholder="Partagez votre expérience..."
+                                        Text="{Binding Comment}"
+                                        HeightRequest="120"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#2D3748"
+                                        PlaceholderColor="#A0AEC0"
+                                        FontSize="15"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Delivery Summary Card -->
+                <Border BackgroundColor="#FAFBFC"
+                        StrokeShape="RoundRectangle 20"
+                        Stroke="#E2E8F0"
+                        StrokeThickness="1"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="📦 Résumé de la livraison" FontSize="16" FontAttributes="Bold" TextColor="#2D3748"/>
+                        
+                        <VerticalStackLayout Spacing="10">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="De:" FontSize="14" TextColor="#718096" FontAttributes="Bold"/>
+                                <Label Text="{Binding Delivery.PickupAddress}" FontSize="14" TextColor="#4A5568" LineBreakMode="TailTruncation"/>
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="À:" FontSize="14" TextColor="#718096" FontAttributes="Bold"/>
+                                <Label Text="{Binding Delivery.DeliveryAddress}" FontSize="14" TextColor="#4A5568" LineBreakMode="TailTruncation"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Submit Button -->
+                <Button Text="✓ Envoyer l'évaluation"
+                        Command="{Binding SubmitRatingCommand}"
+                        TextColor="White"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        CornerRadius="14"
+                        HeightRequest="58"
+                        Margin="0,8,0,40">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#FF8C42" Offset="0.0" />
+                            <GradientStop Color="#FFA666" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Button.Shadow>
+                        <Shadow Brush="#40FF8C42" Offset="0,6" Radius="16" Opacity="0.4"/>
+                    </Button.Shadow>
+                </Button>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

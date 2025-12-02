@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agri_Delivery.PageModels"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="Agri_Delivery.Pages.DriverNavigationPage"
+             x:DataType="vm:DriverNavigationViewModel"
+             Shell.NavBarIsVisible="False">
+    
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Border Grid.Row="0" BackgroundColor="Transparent">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF8C42" Offset="0.0" />
+                    <GradientStop Color="#FFA666" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+            
+            <Grid Padding="20,48,20,20" RowDefinitions="Auto,Auto" RowSpacing="12">
+                <VerticalStackLayout Grid.Row="0">
+                    <Label Text="Navigation GPS" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="{Binding StatusMessage}" FontSize="14" TextColor="#FFF3E6" Opacity="0.95"/>
+                </VerticalStackLayout>
+                
+                <Border Grid.Row="1" BackgroundColor="#DDFFFFFF" StrokeShape="RoundRectangle 12" Padding="14,10">
+                    <Label Text="{Binding DeliveryAddress}" FontSize="15" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Map -->
+        <maps:Map Grid.Row="1" 
+                 x:Name="NavigationMap"
+                 IsShowingUser="True"
+                 MapType="Street">
+        </maps:Map>
+
+        <!-- Bottom Control Panel with Advanced Glass -->
+        <Border Grid.Row="2" 
+                Margin="16,0,16,20"
+                BackgroundColor="#F5FFFFFF"
+                StrokeShape="RoundRectangle 24"
+                Stroke="#99FFFFFF"
+                StrokeThickness="2"
+                Padding="22">
+            <Border.Shadow>
+                <Shadow Brush="#40000000" Offset="0,-8" Radius="32" Opacity="0.3"/>
+            </Border.Shadow>
+            
+            <VerticalStackLayout Spacing="16">
+                <!-- Client Info -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border Grid.Column="0" 
+                            BackgroundColor="#FFF3E6" 
+                            StrokeShape="RoundRectangle 14" 
+                            Padding="12"
+                            WidthRequest="56"
+                            HeightRequest="56">
+                        <Label Text="👤" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    
+                    <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                        <Label Text="{Binding ClientName}" FontSize="17" FontAttributes="Bold" TextColor="#2D3748"/>
+                        <Label Text="{Binding ClientPhone}" FontSize="14" TextColor="#718096"/>
+                    </VerticalStackLayout>
+                </Grid>
+                
+                <!-- Action Buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <!-- Call Client -->
+                    <Button Grid.Column="0"
+                            Text="📞"
+                            Command="{Binding CallClientCommand}"
+                            BackgroundColor="#F0F4F8"
+                            TextColor="#2D3748"
+                            FontSize="24"
+                            CornerRadius="14"
+                            HeightRequest="56"
+                            BorderColor="#CBD5E0"
+                            BorderWidth="1.5"/>
+                    
+                    <!-- Mark Arrived -->
+                    <Button Grid.Column="1"
+                            Text="✓ Arrivé"
+                            Command="{Binding MarkArrivedCommand}"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="14"
+                            HeightRequest="56">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#5C913B" Offset="0.0" />
+                                <GradientStop Color="#7AB858" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

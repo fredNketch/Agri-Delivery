@@ -1,0 +1,12 @@
+{
+  "httpMethod": "POST",
+  "path": "/auth/login",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": "{\"email\": \"client@test.com\", \"password\": \"password\"}",
+  "requestContext": {
+    "requestId": "test-request-id"
+  }
+}
+

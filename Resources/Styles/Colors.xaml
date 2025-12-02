@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Agrifrika Brand Colors -->
+    <Color x:Key="Primary">#5C913B</Color>
+    <Color x:Key="PrimaryLight">#7AB858</Color>
+    <Color x:Key="PrimaryDark">#3D6127</Color>
+    
+    <Color x:Key="Secondary">#FF8C42</Color>
+    <Color x:Key="SecondaryLight">#FFA666</Color>
+    <Color x:Key="SecondaryDark">#E67A2E</Color>
+    
+    <Color x:Key="Accent">#FFB84D</Color>
+    <Color x:Key="Success">#4CAF50</Color>
+    <Color x:Key="Warning">#FFC107</Color>
+    <Color x:Key="Error">#F44336</Color>
+    <Color x:Key="Info">#2196F3</Color>
+    
+    <!-- Additional Colors for Compatibility -->
+    <Color x:Key="MidnightBlue">#1A1A1A</Color>
+    <Color x:Key="Magenta">#5C913B</Color>
+    <Color x:Key="OffBlack">#0F1419</Color>
+    <Color x:Key="SecondaryDarkText">#E8E8E8</Color>
+
+    <!-- Backgrounds -->
+    <Color x:Key="LightBackground">#F8F9FA</Color>
+    <Color x:Key="DarkBackground">#0F1419</Color>
+    <Color x:Key="LightSecondaryBackground">#FFFFFF</Color>
+    <Color x:Key="DarkSecondaryBackground">#1A1F26</Color>
+
+    <!-- Text Colors -->
+    <Color x:Key="DarkOnLightBackground">#1A1A1A</Color>
+    <Color x:Key="LightOnDarkBackground">#E8E8E8</Color>
+    <Color x:Key="TextSecondary">#6C757D</Color>
+    <Color x:Key="TextMuted">#ADB5BD</Color>
+
+    <!-- Liquid Glass Colors - Enhanced -->
+    <Color x:Key="GlassLight">#E6FFFFFF</Color>
+    <Color x:Key="GlassDark">#E61A1F26</Color>
+    <Color x:Key="GlassBorder">#66FFFFFF</Color>
+    <Color x:Key="GlassBorderLight">#99FFFFFF</Color>
+    <Color x:Key="GlassShadow">#40000000</Color>
+    <Color x:Key="GlassShadowLight">#20000000</Color>
+    <Color x:Key="GlassOverlay">#B3FFFFFF</Color>
+    <Color x:Key="GlassPrimary">#805C913B</Color>
+    <Color x:Key="GlassSecondary">#80FF8C42</Color>
+
+    <!-- Neutral Colors -->
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Gray50">#F9FAFB</Color>
+    <Color x:Key="Gray100">#F3F4F6</Color>
+    <Color x:Key="Gray200">#E5E7EB</Color>
+    <Color x:Key="Gray300">#D1D5DB</Color>
+    <Color x:Key="Gray400">#9CA3AF</Color>
+    <Color x:Key="Gray500">#6B7280</Color>
+    <Color x:Key="Gray600">#4B5563</Color>
+    <Color x:Key="Gray700">#374151</Color>
+    <Color x:Key="Gray800">#1F2937</Color>
+    <Color x:Key="Gray900">#111827</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+    <!-- Gradients (for backgrounds) - Enhanced -->
+    <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource Primary}" Offset="0.0" />
+        <GradientStop Color="{StaticResource PrimaryLight}" Offset="0.5" />
+        <GradientStop Color="{StaticResource PrimaryDark}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource Secondary}" Offset="0.0" />
+        <GradientStop Color="{StaticResource SecondaryLight}" Offset="0.5" />
+        <GradientStop Color="{StaticResource SecondaryDark}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BackgroundGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F8F9FA" Offset="0.0" />
+        <GradientStop Color="#E9ECEF" Offset="0.5" />
+        <GradientStop Color="#DEE2E6" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DarkBackgroundGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#0F1419" Offset="0.0" />
+        <GradientStop Color="#1A1F26" Offset="0.5" />
+        <GradientStop Color="#252B33" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Liquid Glass Gradients -->
+    <LinearGradientBrush x:Key="GlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E6FFFFFF" Offset="0.0" />
+        <GradientStop Color="#CCFFFFFF" Offset="0.5" />
+        <GradientStop Color="#B3FFFFFF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassPrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#805C913B" Offset="0.0" />
+        <GradientStop Color="#667AB858" Offset="0.5" />
+        <GradientStop Color="#4D5C913B" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassSecondaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#80FF8C42" Offset="0.0" />
+        <GradientStop Color="#66FFA666" Offset="0.5" />
+        <GradientStop Color="#4DFF8C42" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Solid Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+</ResourceDictionary>

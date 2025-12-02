@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agri_Delivery.PageModels"
+             x:Class="Agri_Delivery.Pages.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F7FA">
+    
+    <Grid>
+        <!-- Gradient Background -->
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF8C42" Offset="0.0" />
+                    <GradientStop Color="#FFA666" Offset="0.5" />
+                    <GradientStop Color="#FF8C42" Offset="1.0" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- Main Content -->
+        <ScrollView>
+            <VerticalStackLayout Padding="0" Spacing="0" MinimumHeightRequest="700">
+                
+                <!-- Logo Section with Liquid Glass -->
+                <Border Margin="40,40,40,0" 
+                        Padding="28"
+                        BackgroundColor="#E6FFFFFF"
+                        StrokeThickness="0"
+                        HeightRequest="240"
+                        WidthRequest="240"
+                        HorizontalOptions="Center"
+                        StrokeShape="RoundRectangle 32">
+                    <Border.Shadow>
+                        <Shadow Brush="#40000000" Offset="0,8" Radius="24" Opacity="0.3"/>
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="12" VerticalOptions="Center">
+                        <Border BackgroundColor="White"
+                                StrokeShape="RoundRectangle 20"
+                                Padding="16"
+                                WidthRequest="100"
+                                HeightRequest="100"
+                                HorizontalOptions="Center">
+                            <Border.Shadow>
+                                <Shadow Brush="#20000000" Offset="0,4" Radius="12" Opacity="0.2"/>
+                            </Border.Shadow>
+                            <Image Source="agrifrika_favicon.png" Aspect="AspectFit"/>
+                        </Border>
+                        
+                        <Label Text="Créer un compte" 
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="#2D3748"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Register Form with Advanced Glass -->
+                <Border Margin="24,28,24,40"
+                        Padding="28"
+                        BackgroundColor="#F2FFFFFF"
+                        StrokeThickness="1.5"
+                        Stroke="#66FFFFFF"
+                        StrokeShape="RoundRectangle 28">
+                    <Border.Shadow>
+                        <Shadow Brush="#30000000" Offset="0,12" Radius="32" Opacity="0.25"/>
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="20">
+                        <!-- Name Input -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Nom complet" FontSize="14" FontAttributes="Bold" TextColor="#4A5568"/>
+                            <Border BackgroundColor="#FFF3E6" StrokeShape="RoundRectangle 14" Stroke="#FFCC99" StrokeThickness="1.5" Padding="16,14">
+                                <Border.Shadow>
+                                    <Shadow Brush="#10FF8C42" Offset="0,2" Radius="6" Opacity="0.15"/>
+                                </Border.Shadow>
+                                <Entry Placeholder="Votre nom" Text="{Binding Name}" BackgroundColor="Transparent" TextColor="#1A202C" PlaceholderColor="#718096" FontSize="16"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Email Input -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Email" FontSize="14" FontAttributes="Bold" TextColor="#4A5568"/>
+                            <Border BackgroundColor="#FFF3E6" StrokeShape="RoundRectangle 14" Stroke="#FFCC99" StrokeThickness="1.5" Padding="16,14">
+                                <Border.Shadow>
+                                    <Shadow Brush="#10FF8C42" Offset="0,2" Radius="6" Opacity="0.15"/>
+                                </Border.Shadow>
+                                <Entry Placeholder="votre@email.com" Text="{Binding Email}" Keyboard="Email" BackgroundColor="Transparent" TextColor="#1A202C" PlaceholderColor="#718096" FontSize="16"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password Input -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Mot de passe" FontSize="14" FontAttributes="Bold" TextColor="#4A5568"/>
+                            <Border BackgroundColor="#FFF3E6" StrokeShape="RoundRectangle 14" Stroke="#FFCC99" StrokeThickness="1.5" Padding="16,14">
+                                <Border.Shadow>
+                                    <Shadow Brush="#10FF8C42" Offset="0,2" Radius="6" Opacity="0.15"/>
+                                </Border.Shadow>
+                                <Entry Placeholder="••••••••" Text="{Binding Password}" IsPassword="True" BackgroundColor="Transparent" TextColor="#1A202C" PlaceholderColor="#718096" FontSize="16"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Role Selection -->
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Je suis un :" FontSize="16" FontAttributes="Bold" TextColor="#2D3748"/>
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <!-- Client Role -->
+                                <Border Grid.Column="0" x:Name="ClientBorder" BackgroundColor="#E6F7FF" StrokeShape="RoundRectangle 16" Stroke="#5C913B" StrokeThickness="2" Padding="20,16">
+                                    <Border.Shadow>
+                                        <Shadow Brush="#205C913B" Offset="0,4" Radius="12" Opacity="0.2"/>
+                                    </Border.Shadow>
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="👤" FontSize="32" HorizontalOptions="Center"/>
+                                        <Label Text="Client" FontSize="16" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnClientTapped"/>
+                                    </Border.GestureRecognizers>
+                                </Border>
+
+                                <!-- Driver Role -->
+                                <Border Grid.Column="1" x:Name="DriverBorder" BackgroundColor="#F0F4F8" StrokeShape="RoundRectangle 16" Stroke="#CBD5E0" StrokeThickness="1" Padding="20,16">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="🚚" FontSize="32" HorizontalOptions="Center"/>
+                                        <Label Text="Livreur" FontSize="16" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDriverTapped"/>
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <!-- Error Message -->
+                        <Border BackgroundColor="#FFF5F5" StrokeShape="RoundRectangle 12" Stroke="#FC8181" StrokeThickness="1" Padding="16,12" IsVisible="{Binding HasError}">
+                            <Label Text="{Binding ErrorMessage}" TextColor="#C53030" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </Border>
+
+                        <!-- Register Button -->
+                        <Button Text="Créer mon compte" Command="{Binding RegisterCommand}" TextColor="White" FontSize="17" FontAttributes="Bold" CornerRadius="14" HeightRequest="56" Margin="0,8,0,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FF8C42" Offset="0.0" />
+                                    <GradientStop Color="#FFA666" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#40FF8C42" Offset="0,4" Radius="12" Opacity="0.4"/>
+                            </Button.Shadow>
+                        </Button>
+
+                        <!-- Login Link -->
+                        <Border BackgroundColor="#F0F4F8" StrokeShape="RoundRectangle 14" Padding="20,16">
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                                <Label Text="Déjà un compte ?" FontSize="15" TextColor="#4A5568" VerticalOptions="Center"/>
+                                <Label Text="Se connecter" TextColor="#FF8C42" FontAttributes="Bold" FontSize="15" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding NavigateToLoginCommand}"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

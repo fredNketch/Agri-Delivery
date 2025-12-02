@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Agri_Delivery.PageModels"
+             xmlns:syncfusion="clr-namespace:Syncfusion.Maui.Toolkit.PullToRefresh;assembly=Syncfusion.Maui.Toolkit"
+             x:Class="Agri_Delivery.Pages.ClientDashboardPage"
+             x:DataType="vm:ClientDashboardViewModel"
+             Shell.NavBarIsVisible="False">
+    
+    <Grid RowDefinitions="Auto,*" BackgroundColor="#F5F7FA">
+        <!-- Professional Header with Gradient -->
+        <Border Grid.Row="0" BackgroundColor="Transparent" Padding="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#5C913B" Offset="0.0" />
+                    <GradientStop Color="#7AB858" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+            
+            <Grid Padding="24,48,24,24" RowDefinitions="Auto,Auto" RowSpacing="12">
+                <HorizontalStackLayout Grid.Row="0" Spacing="14">
+                    <Border BackgroundColor="White" StrokeShape="RoundRectangle 14" Padding="12" WidthRequest="56" HeightRequest="56">
+                        <Border.Shadow>
+                            <Shadow Brush="#30000000" Offset="0,4" Radius="10" Opacity="0.25"/>
+                        </Border.Shadow>
+                        <Image Source="agrifrika_favicon.png" Aspect="AspectFit"/>
+                    </Border>
+                    
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Mes Livraisons" FontSize="26" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="{Binding ClientName}" FontSize="15" TextColor="#E6FFF5" Opacity="0.9"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+                
+                <!-- Stats Cards -->
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,12,0,0">
+                    <Border Grid.Column="0" BackgroundColor="#DDFFFFFF" StrokeShape="RoundRectangle 12" Padding="12,10" StrokeThickness="0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding ActiveCount}" FontSize="22" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                            <Label Text="Actives" FontSize="11" TextColor="#4A5568" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#DDFFFFFF" StrokeShape="RoundRectangle 12" Padding="12,10" StrokeThickness="0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding CompletedCount}" FontSize="22" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                            <Label Text="Complétées" FontSize="11" TextColor="#4A5568" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" BackgroundColor="#DDFFFFFF" StrokeShape="RoundRectangle 12" Padding="12,10" StrokeThickness="0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding TotalCount}" FontSize="22" FontAttributes="Bold" TextColor="#2D3748" HorizontalOptions="Center"/>
+                            <Label Text="Total" FontSize="11" TextColor="#4A5568" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Main Content with Pull to Refresh -->
+        <syncfusion:SfPullToRefresh Grid.Row="1" 
+                                    RefreshCommand="{Binding RefreshCommand}" 
+                                    IsRefreshing="{Binding IsRefreshing}"
+                                    PullingThreshold="100"
+                                    RefreshViewHeight="50"
+                                    RefreshViewWidth="50"
+                                    TransitionMode="Push">
+            <syncfusion:SfPullToRefresh.PullableContent>
+                <ScrollView>
+                    <VerticalStackLayout Padding="20,16" Spacing="24">
+                        <!-- Active Deliveries Section -->
+                        <VerticalStackLayout Spacing="14" IsVisible="{Binding HasActiveDeliveries}">
+                            <Label Text="🚚 Livraisons en cours" FontSize="20" FontAttributes="Bold" TextColor="#2D3748"/>
+                            
+                            <CollectionView ItemsSource="{Binding ActiveDeliveries}" SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,14" 
+                                                BackgroundColor="#F2FFFFFF"
+                                                StrokeShape="RoundRectangle 20"
+                                                Stroke="#66FFFFFF"
+                                                StrokeThickness="1.5"
+                                                Padding="18">
+                                            <Border.Shadow>
+                                                <Shadow Brush="#25000000" Offset="0,6" Radius="20" Opacity="0.2"/>
+                                            </Border.Shadow>
+                                            
+                                            <VerticalStackLayout Spacing="14">
+                                                <!-- Header with Status -->
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <Label Grid.Column="0" Text="{Binding PickupAddress}" FontSize="17" FontAttributes="Bold" TextColor="#1A202C" LineBreakMode="TailTruncation"/>
+                                                    <Border Grid.Column="1" BackgroundColor="#E6F7EE" StrokeShape="RoundRectangle 10" Padding="12,6">
+                                                        <Label Text="{Binding Status}" FontSize="12" FontAttributes="Bold" TextColor="#5C913B"/>
+                                                    </Border>
+                                                </Grid>
+                                                
+                                                <!-- Destination -->
+                                                <HorizontalStackLayout Spacing="10">
+                                                    <Label Text="📍" FontSize="16" VerticalOptions="Center"/>
+                                                    <Label Text="{Binding DeliveryAddress}" FontSize="15" TextColor="#4A5568" LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+                                                </HorizontalStackLayout>
+                                                
+                                                <!-- Driver Info -->
+                                                <HorizontalStackLayout Spacing="10">
+                                                    <Label Text="👤" FontSize="16" VerticalOptions="Center"/>
+                                                    <Label Text="{Binding DriverName}" FontSize="15" TextColor="#4A5568" VerticalOptions="Center"/>
+                                                </HorizontalStackLayout>
+                                                
+                                                <!-- Action Button -->
+                                                <Button Text="📍 Suivre la livraison" 
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientDashboardViewModel}}, Path=ViewDeliveryCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        TextColor="White"
+                                                        FontSize="15"
+                                                        FontAttributes="Bold"
+                                                        CornerRadius="12"
+                                                        HeightRequest="48"
+                                                        Margin="0,6,0,0">
+                                                    <Button.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                            <GradientStop Color="#5C913B" Offset="0.0" />
+                                                            <GradientStop Color="#7AB858" Offset="1.0" />
+                                                        </LinearGradientBrush>
+                                                    </Button.Background>
+                                                </Button>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+
+                        <!-- History Section -->
+                        <VerticalStackLayout Spacing="14" IsVisible="{Binding HasHistory}">
+                            <Label Text="📋 Historique" FontSize="20" FontAttributes="Bold" TextColor="#2D3748"/>
+                            
+                            <CollectionView ItemsSource="{Binding DeliveryHistory}" SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,12" 
+                                                BackgroundColor="#FAFBFC"
+                                                StrokeShape="RoundRectangle 16"
+                                                Stroke="#E2E8F0"
+                                                StrokeThickness="1"
+                                                Padding="16">
+                                            <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                                    <Label Grid.Column="0" Text="{Binding PickupAddress}" FontSize="16" FontAttributes="Bold" TextColor="#2D3748" LineBreakMode="TailTruncation"/>
+                                                    <Border Grid.Column="1" BackgroundColor="#E8F5E9" StrokeShape="RoundRectangle 8" Padding="10,5">
+                                                        <Label Text="✓" FontSize="12" FontAttributes="Bold" TextColor="#5C913B"/>
+                                                    </Border>
+                                                </Grid>
+                                                
+                                                <HorizontalStackLayout Grid.Row="1" Spacing="8">
+                                                    <Label Text="📍" FontSize="14"/>
+                                                    <Label Text="{Binding DeliveryAddress}" FontSize="14" TextColor="#718096" LineBreakMode="TailTruncation"/>
+                                                </HorizontalStackLayout>
+                                                
+                                                <HorizontalStackLayout Grid.Row="2" Spacing="8">
+                                                    <Label Text="📅" FontSize="14"/>
+                                                    <Label Text="{Binding CompletedDate}" FontSize="13" TextColor="#A0AEC0"/>
+                                                </HorizontalStackLayout>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+
+                        <!-- Empty State -->
+                        <VerticalStackLayout Spacing="20" Padding="40,60" IsVisible="{Binding IsEmpty}" HorizontalOptions="Center">
+                            <Label Text="📦" FontSize="64" HorizontalOptions="Center"/>
+                            <Label Text="Aucune livraison" FontSize="22" FontAttributes="Bold" TextColor="#4A5568" HorizontalOptions="Center"/>
+                            <Label Text="Vos livraisons apparaîtront ici" FontSize="15" TextColor="#A0AEC0" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </syncfusion:SfPullToRefresh.PullableContent>
+        </syncfusion:SfPullToRefresh>
+    </Grid>
+</ContentPage>
